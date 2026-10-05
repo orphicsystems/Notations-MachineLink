@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notation-link-core"
+version = "0.1.0"
+description = "Offline acquisition records and public NET handoff for the Notation Link family"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+machinelink = "notation_machinelink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

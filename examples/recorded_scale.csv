@@ -1,0 +1,4 @@
+observed_at,channel,value,unit,status
+2026-01-01T12:00:00Z,mass,12.340,g,ok
+2026-01-01T12:00:01Z,mass,12.341,g,ok
+2026-01-01T12:00:02Z,mass,,g,overload
