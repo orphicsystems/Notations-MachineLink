@@ -64,3 +64,5 @@ Only newly authored public code and synthetic fixtures belong in this repository
 The intended company/product surface is notations.io. The intended technical and operational surface for NET and Dashplate is notation.systems. These are positioning decisions, not a deployment or domain-availability claim.
 
 The future shared hardware direction is Link µ (MCU), Link I/O (MCU with optional Lattice FPGA for deterministic timing and protocol capture), and Link Compute (application processor). No board, firmware, gateware, or device compatibility is shipped in this prototype. FPGA logic does not replace the required transceivers, isolation, ADCs, level translation, or electrical protection.
+
+The [Device Runtime / Link Protocol / NET Gateway roadmap](docs/device-runtime-roadmap.md) maps this file-based slice to the shared instrument-to-NET architecture. Firmware, authenticated discovery, durable acknowledged sync, live transports, and the physical caliper-to-Dashplate chain remain future, unverified work.
