@@ -36,3 +36,14 @@ No physical step in that chain has been verified by the public MachineLink, Ther
 5. Test the device-to-NET-to-Dashplate chain under disconnection, duplicate delivery, malformed data, clock uncertainty, and unqualified calibration.
 
 Configuration, calibration changes, firmware/gateware updates, and machine control remain separately authorized and qualified work. Acquisition support never confers actuation authority.
+
+
+## Proposed per-function verification gates
+
+A later boundary extension may distinguish Filter, Computation, Proof, Verification, and Gate identities. Evidence-preserving parsing, calibrated transformations, derived computation, verification results, and permission to execute are separate facts. A successful proof of committed computation does not establish the truth of a physical observation, applicable calibration, procedural fitness, or machine-control authority.
+
+Raw retention should remain possible when calibration, uncertainty, or a computation proof is unknown. The current file profile already preserves null calibration/uncertainty without a proof requirement. A future quarantine path should also preserve records whose device identity cannot yet be resolved; this version requires a declared instrument label and does not implement an unresolved-identity quarantine queue.
+
+Future gates should apply to individual functions such as displaying raw data, deriving a calibrated value, comparing a tolerance, releasing an inspection, or invoking control. They must avoid turning a single connected/valid flag into blanket authority. Device-to-NET verification need not be symmetric: an edge device can emit retained evidence while NET performs more expensive verification. Equivalent representations need explicit unit, precision, schema, identity, and transformation contracts; this version performs no such conversion or equivalence proof.
+
+SP1 is a proposed optional computation-proof mechanism at an appropriate host or gateway layer, not an implemented dependency or a mandatory MCU feature. No proof generation, proof verification, executable gate policy, model distribution, or new control capability is part of the 0.1.0 release. Any future gate must use NET's existing authority boundary and preserve raw evidence when a higher-level operation is refused.
