@@ -17,3 +17,27 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: machinelink ingest examples/recorded_scale.csv --metadata examples/metadata.json --output output/capture.json
       - run: machinelink inspect output/capture.json
+  net-gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: atomtrapping/Notations-ThermalLink
+          ref: ac68d5207eeb5a2a8dfcf2048c2b3a93141acb68
+          path: .integration/thermal
+      - uses: actions/checkout@v4
+        with:
+          repository: atomtrapping/Notations-FieldLink
+          ref: d8db13b387fbbcb8a8e5ed92244927f6d5132296
+          path: .integration/field
+      - run: python -m pip install . "computational-instrumentation-workbench @ git+https://github.com/atomtrapping/Notations-Engineering-Terminal.git@bbbfd9b01c1f398ff4513330c8d858d2fbb0a241"
+      - run: python -m pip install --no-deps .integration/thermal .integration/field
+      - run: python -c "from ciw.session import Session; from ciw.data_sources import retain_record"
+      - run: python -m unittest discover -s tests -v
+        env:
+          LINK_THERMAL_EXAMPLE: .integration/thermal/examples/synthetic/manifest.json
+          LINK_FIELD_EXAMPLE: .integration/field/examples/field_manifest.json

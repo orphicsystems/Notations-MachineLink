@@ -43,7 +43,7 @@ The example is synthetic and includes an overload reading with a null value. Out
 
 ## Shared core and NET
 
-This repository hosts notation-link-core 0.1.0, the small shared public contract used by the Link family. Product adapters supply domain semantics; one envelope preserves identity, source bytes, clock declarations, uncertainty, and honest instrument states. See [the shared contract](docs/shared-contract.md).
+This repository hosts notation-link-core 0.2.0, the small shared public contract used by the Link family. Product adapters supply domain semantics; one envelope preserves identity, source bytes, clock declarations, uncertainty, and honest instrument states. See [the shared contract](docs/shared-contract.md).
 
 An [optional NET handoff](docs/net-handoff.md) uses NET's public artifact and retained-data APIs. It is separately gated on a compatible NET build and never copies NET implementation or invents a second evidence authority.
 
@@ -66,3 +66,10 @@ The intended company/product surface is notations.io. The intended technical and
 The future shared hardware direction is Link µ (MCU), Link I/O (MCU with optional Lattice FPGA for deterministic timing and protocol capture), and Link Compute (application processor). No board, firmware, gateware, or device compatibility is shipped in this prototype. FPGA logic does not replace the required transceivers, isolation, ADCs, level translation, or electrical protection.
 
 The [Device Runtime / Link Protocol / NET Gateway roadmap](docs/device-runtime-roadmap.md) maps this file-based slice to the shared instrument-to-NET architecture. Firmware, authenticated discovery, durable acknowledged sync, live transports, and the physical caliper-to-Dashplate chain remain future, unverified work.
+
+
+## Durable offline delivery
+
+The shared [offline runtime](docs/offline-runtime.md) now queues immutable captures, freezes one NET-native artifact per delivery, and synchronizes into an exclusively used local NET workspace. An acknowledgement is recorded only after durable workspace persistence and actual retained-source reopening. Repeated delivery reuses the same bytes and cannot duplicate the accepted source.
+
+`link-runtime enqueue`, `prepare`, `sync`, and `status` work across the Link family. Explicit device/firmware/gateware/configuration and four clock-role declarations remain unverified; unknown calibration or identity does not become a success claim. No live hardware, control, remote sharing, or proof infrastructure is added.
