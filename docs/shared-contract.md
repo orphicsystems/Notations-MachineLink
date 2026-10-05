@@ -1,6 +1,6 @@
-# Notation Link public contract 0.1.0
+# Notation Link capture contract v1
 
-The `notation-link-core` distribution is hosted in MachineLink during the first build. It contains the small shared `notation_link` Python package and the first MachineLink adapter. ThermalLink and FieldLink depend on an immutable commit of this distribution; they do not fork its envelope or NET integration. The Python package version is `0.1.0`; the wire schema is `notation.link.capture.v1`. A wire change requires a new schema/version and explicit adapter migration.
+The `notation-link-core` distribution is hosted in MachineLink during the first build. It contains the small shared `notation_link` Python package and the first MachineLink adapter. ThermalLink and FieldLink depend on an immutable commit of this distribution; they do not fork its envelope or NET integration. The capture wire schema remains `notation.link.capture.v1`. SDK 0.2.0 adds separate runtime/delivery declarations and offline synchronization without changing that capture schema. A wire change requires a new schema/version and explicit adapter migration.
 
 This is an offline acquisition envelope, not a replacement for NET's engine, workspace, identity system, artifact store, or admission model. It has no control API and no cryptographic signing or independent content-hash authority.
 

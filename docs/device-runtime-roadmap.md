@@ -2,7 +2,7 @@
 
 Notation Link is one family with one evolving acquisition contract. The intended layering is Device Runtime on the instrument/gateway, Link Protocol for the transport-independent record, and a Device Gateway inside the existing NET architecture. NET remains the evidence, computation, workspace, and validation substrate. This roadmap introduces no second NET engine, store, state ledger, or proof authority.
 
-## What the 0.1.0 software slice establishes
+## Historical 0.1.0 foundation
 
 | Requirement | Present implementation | Remaining qualification/work |
 | --- | --- | --- |
@@ -47,3 +47,10 @@ Raw retention should remain possible when calibration, uncertainty, or a computa
 Future gates should apply to individual functions such as displaying raw data, deriving a calibrated value, comparing a tolerance, releasing an inspection, or invoking control. They must avoid turning a single connected/valid flag into blanket authority. Device-to-NET verification need not be symmetric: an edge device can emit retained evidence while NET performs more expensive verification. Equivalent representations need explicit unit, precision, schema, identity, and transformation contracts; this version performs no such conversion or equivalence proof.
 
 SP1 is a proposed optional computation-proof mechanism at an appropriate host or gateway layer, not an implemented dependency or a mandatory MCU feature. No proof generation, proof verification, executable gate policy, model distribution, or new control capability is part of the 0.1.0 release. Any future gate must use NET's existing authority boundary and preserve raw evidence when a higher-level operation is refused.
+
+
+## 0.2.0 offline increment
+
+The [offline runtime](offline-runtime.md) now implements the recorded-data part of the buffer/gateway boundary: immutable local SQLite queue entries, caller-key idempotency, frozen NET-owned prepared bytes, target binding, and acknowledged duplicate-free delivery to an exclusively used local POSIX NET workspace. It also adds bounded unverified hardware/firmware/gateware/configuration declarations and separate nullable device/acquisition/gateway/NET-ingest clock roles. ThermalLink and FieldLink reuse this shared implementation.
+
+These additions do not implement device discovery, live framing/transports, authenticated identity, hardware clocks, signed updates, executable proof/gate policies, or the physical caliper-to-Dashplate chain. Local custody remains the default. Proposed private/derived/consortium/public contribution classes, approved transformations, signed optional models, and residual feedback require later bounded authorization and implementation; a classification label alone grants no permission to share or train. No telemetry, external upload, or model/key infrastructure is included. Fleet/price/competitive superiority remains an unverified hypothesis.

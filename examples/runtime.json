@@ -1,0 +1,28 @@
+{
+  "schema": "notation.link.runtime.v1",
+  "device": {
+    "device_id": "synthetic-scale-01",
+    "hardware_revision": null,
+    "firmware_id": null,
+    "gateware_id": null,
+    "configuration_id": null
+  },
+  "permissions": ["READ"],
+  "clocks": {
+    "device": null,
+    "acquisition": {
+      "id": "fixture-clock",
+      "time_scale": "UTC",
+      "timestamp": "2026-01-01T12:00:03Z",
+      "uncertainty_s": null
+    },
+    "gateway": null,
+    "net_ingest": null
+  },
+  "verification": "UNVERIFIED",
+  "identity_authentication": "not_established",
+  "states": {
+    "procedure_qualified": false,
+    "physical_hardware_verified": false
+  }
+}
