@@ -1,0 +1,14 @@
+{
+  "capture_id": "synthetic-scale-run-001",
+  "captured_at": "2026-01-01T12:00:03Z",
+  "context": {
+    "instrument": {"id": "synthetic-scale-01", "model": "recorded-file-fixture"},
+    "clock": {"id": "fixture-clock", "time_scale": "UTC", "uncertainty_s": null},
+    "procedure": {"id": "recording-demo", "qualification": "not_established"},
+    "calibration": null,
+    "uncertainty": null,
+    "source_kind": "simulated",
+    "asset": {"id": "synthetic-bench"},
+    "operator_note": "Synthetic development data. No instrument was connected."
+  }
+}

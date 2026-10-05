@@ -26,7 +26,26 @@ The intended adapter surface includes serial instruments, scales, legacy DAQ, te
 - Keep acquisition separate from command/control: no write, zero, tare, setpoint, or motion commands
 - Export retained evidence through NET's public contracts
 
-An offline Python core and CLI are being developed in the initial draft pull request. This main-branch landing page establishes the product and safety boundaries; it does not claim a shipped hardware integration.
+The offline Python core and CLI parse the documented CSV recording format, retain the exact recording and metadata bytes, reconstruct observations during inspection, and refuse inconsistent records. No live serial, USB, Modbus, PLC, or machine integration has been implemented or physically tested.
+
+## Run the prototype
+
+Python 3.11 or newer. No runtime dependencies for the offline core.
+
+```sh
+python -m pip install .
+machinelink ingest examples/recorded_scale.csv --metadata examples/metadata.json --output output/capture.json
+machinelink inspect output/capture.json
+python -m unittest discover -s tests -v
+```
+
+The example is synthetic and includes an overload reading with a null value. Outputs are create-only: choose a new filename to repeat a capture. Unknown calibration and uncertainty remain null. Input files are bounded to 1 MiB each; the exact CSV header is observed_at,channel,value,unit,status. Timestamps require explicit offsets. Non-ok statuses require empty values. No unit, clock, or calibration conversion occurs.
+
+## Shared core and NET
+
+This repository hosts notation-link-core 0.1.0, the small shared public contract used by the Link family. Product adapters supply domain semantics; one envelope preserves identity, source bytes, clock declarations, uncertainty, and honest instrument states. See [the shared contract](docs/shared-contract.md).
+
+An [optional NET handoff](docs/net-handoff.md) uses NET's public artifact and retained-data APIs. It is separately gated on a compatible NET build and never copies NET implementation or invents a second evidence authority.
 
 ## Honest instrument states
 
@@ -39,3 +58,9 @@ A retro-digital instrument character with clear hierarchy, restrained colour, re
 ## Development boundaries
 
 Only newly authored public code and synthetic fixtures belong in this repository. Private instrument profiles, customer captures, credentials, and GaugeLink implementation details must stay out. No software license has been selected yet; public visibility alone is not a license grant.
+
+## Product surfaces and hardware direction
+
+The intended company/product surface is notations.io. The intended technical and operational surface for NET and Dashplate is notation.systems. These are positioning decisions, not a deployment or domain-availability claim.
+
+The future shared hardware direction is Link µ (MCU), Link I/O (MCU with optional Lattice FPGA for deterministic timing and protocol capture), and Link Compute (application processor). No board, firmware, gateware, or device compatibility is shipped in this prototype. FPGA logic does not replace the required transceivers, isolation, ADCs, level translation, or electrical protection.
